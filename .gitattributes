@@ -1,0 +1,5 @@
+# Feuille et scripts servis : produits en LF par scripts/epurer-assets.mjs.
+# Sans cette règle, un poste Windows (core.autocrlf=true) les extrait en CRLF
+# et tests/unit/assets.test.ts les croit périmés.
+public/assets/css/*.css text eol=lf
+public/assets/js/*.js text eol=lf
