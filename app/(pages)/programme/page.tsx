@@ -1,6 +1,5 @@
 import { DEROULE, EVENEMENT, instant, TARIFS } from '../../../contenu/soiree';
 import { Agenda } from '../../_site/Agenda';
-import { Bandeau } from '../../_site/Bandeau';
 import { Cadre } from '../../_site/Cadre';
 import { BILLETTERIE, CONTACT, INSTAGRAM } from '../../_site/liens';
 import { JsonLd, PARTAGE_2027, Tete } from '../../_site/Tete';
@@ -11,9 +10,10 @@ import { JsonLd, PARTAGE_2027, Tete } from '../../_site/Tete';
 // en bureau c'est main.js qui fait progresser la ligne le long de la frise.
 //
 // Pas d'invitation Instagram ici : elle occupe le bas de l'écran, où vit le
-// bouton de réservation du téléphone (.resa-fixe). Ce bouton est collant et
-// non fixe : il garde sa place dans le flux, à la fin de .soiree, et ne peut
-// donc rien masquer.
+// bouton de réservation du téléphone (.resa-fixe). C'est le bouton de l'appel
+// final lui-même, collant et non fixe : il attend au bas de l'écran puis se
+// pose à sa place, sous le titre. Il n'y en a donc jamais deux. La prise de la
+// ligne est un repère immobile (.resa-prise), mesuré à la place du bouton.
 //
 // Toutes les photos sont des archives de TEDxUTTroyes, en variantes réduites
 // dans /assets/img/programme/.
@@ -222,12 +222,33 @@ export default function Programme() {
           </div>
         </section>
 
+        {/* L'appel final, en trois morceaux posés l'un sous l'autre : le bouton
+            est l'enfant direct de .soiree pour pouvoir y coller au bas de
+            l'écran jusqu'à sa place, sous le titre. */}
+        <section className="band band--haut" aria-labelledby="titre-appel">
+          <div className="inner">
+            <p className="cote">Billetterie</p>
+            <div className="sec-body">
+              <h2 className="band-title" id="titre-appel">Et si vous veniez questionner vos limites ?</h2>
+            </div>
+          </div>
+        </section>
         <div className="resa-fixe">
-          <a className="btn btn--primary" href={BILLETTERIE} target="_blank" rel="noopener">Réserver ma place{NOUVELLE_FENETRE}</a>
+          <div className="inner">
+            <div className="sec-body">
+              <a className="btn btn--primary" href={BILLETTERIE} target="_blank" rel="noopener">Réserver ma place{NOUVELLE_FENETRE}</a>
+            </div>
+          </div>
+        </div>
+        <div className="band band--bas">
+          <div className="inner">
+            <div className="sec-body">
+              <span className="resa-prise" data-line="plug" aria-hidden="true" />
+              <p className="band-note">Billetterie hébergée sur Billetweb. Aucune donnée n'est collectée sur ce site.</p>
+            </div>
+          </div>
         </div>
       </div>
-
-      <Bandeau titre="Et si vous veniez questionner vos limites ?" />
     </Cadre>
   );
 }

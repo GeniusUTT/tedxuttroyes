@@ -434,6 +434,29 @@
     soirDemander();
   }
 
+  var resa = doc.querySelector(".resa-fixe");
+  var resaPrise = doc.querySelector(".resa-prise");
+  if (resa && resaPrise) {
+    var resaBouton = resa.querySelector(".btn");
+    var resaRaf = 0;
+
+    var resaSuivre = function () {
+      resaRaf = 0;
+      var ecart = resaPrise.getBoundingClientRect().top - resaBouton.getBoundingClientRect().top;
+      resa.classList.toggle("resa--posee", Math.abs(ecart) < 2);
+    };
+
+    var resaDemander = function () {
+      if (!resaRaf) {
+        resaRaf = window.requestAnimationFrame(resaSuivre);
+      }
+    };
+
+    window.addEventListener("scroll", resaDemander, { passive: true });
+    window.addEventListener("resize", resaDemander, { passive: true });
+    resaDemander();
+  }
+
   var invite = doc.getElementById("invite");
   if (invite) {
     var INVITE_CLE = "tedx-invite-vue";

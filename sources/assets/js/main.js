@@ -639,6 +639,34 @@
   }
 
   /* ------------------------------------------------------------------
+     Le bouton de reservation du programme, sur telephone : il colle au
+     bas de l'ecran puis se pose dans l'appel final. Il est pose quand il
+     coincide avec son repere immobile (.resa-prise).
+     ------------------------------------------------------------------ */
+  var resa = doc.querySelector(".resa-fixe");
+  var resaPrise = doc.querySelector(".resa-prise");
+  if (resa && resaPrise) {
+    var resaBouton = resa.querySelector(".btn");
+    var resaRaf = 0;
+
+    var resaSuivre = function () {
+      resaRaf = 0;
+      var ecart = resaPrise.getBoundingClientRect().top - resaBouton.getBoundingClientRect().top;
+      resa.classList.toggle("resa--posee", Math.abs(ecart) < 2);
+    };
+
+    var resaDemander = function () {
+      if (!resaRaf) {
+        resaRaf = window.requestAnimationFrame(resaSuivre);
+      }
+    };
+
+    window.addEventListener("scroll", resaDemander, { passive: true });
+    window.addEventListener("resize", resaDemander, { passive: true });
+    resaDemander();
+  }
+
+  /* ------------------------------------------------------------------
      L'invitation Instagram (demande de Baptiste le 2026-11-02, a la
      place de l'icone de l'en-tete) : une carte fixe, en bas de l'ecran
      sur telephone, en bas a droite en bureau, qui invite a suivre le
