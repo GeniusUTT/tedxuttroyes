@@ -136,7 +136,7 @@
         if (tickerLabel) {
           tickerLabel.textContent = "C'est ce soir";
         }
-        tickerValue.textContent = "Ouverture des portes 18h00";
+        tickerValue.textContent = "La soirée commence à 18h00";
         return;
       }
       var days = Math.floor(diff / DAY);

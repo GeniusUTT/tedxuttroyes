@@ -36,11 +36,11 @@ export default function Accueil() {
     <>
       <Tete
         titre={"TEDxUTTroyes 2027 : Franchir ou s'adapter ?"}
-        description={"La dixième édition de TEDxUTTroyes explore la limite : franchir ou s'adapter ? Jeudi 18 mars 2027, 18h00, Centre de Congrès de l'Aube, Troyes."}
+        description={"La dixième édition de TEDxUTTroyes explore la limite : franchir ou s'adapter ? Jeudi 18 mars 2027, dès 18h00, Centre de Congrès de l'Aube, Troyes."}
         chemin="/"
         partage={{
           ...PARTAGE_2027,
-          description: "La dixième édition de TEDxUTTroyes explore la limite. Jeudi 18 mars 2027, 18h00, Centre de Congrès de l'Aube, Troyes.",
+          description: "La dixième édition de TEDxUTTroyes explore la limite. Jeudi 18 mars 2027, dès 18h00, Centre de Congrès de l'Aube, Troyes.",
         }}
       />
       <JsonLd donnees={EVENEMENT} />
@@ -79,7 +79,7 @@ export default function Accueil() {
             <p className="cote a a1">Dixième édition</p>
             <h1 className="hero-title"> <span className="hero-word a a2">Franchir</span> <span className="hero-sub a a3">ou s'adapter&nbsp;?</span> </h1>
             <p className="hero-fig a a4"> <span className="fig-id">La limite </span>: Se franchit ou s'apprivoise mais ne s'ignore jamais. </p>
-            <p className="hero-meta a a5"> <time dateTime="2027-03-18T18:00:00+01:00">Jeudi 18 mars 2027</time> <span className="sep" aria-hidden="true">·</span> <span>18h00</span> <span className="sep" aria-hidden="true">·</span> <span>Centre de Congrès de l'Aube, Troyes</span> </p>
+            <p className="hero-meta a a5"> <time dateTime="2027-03-18T18:00:00+01:00">Jeudi 18 mars 2027</time> <span className="sep" aria-hidden="true">·</span> <span>dès 18h00</span> <span className="sep" aria-hidden="true">·</span> <span>Centre de Congrès de l'Aube, Troyes</span> </p>
             <div className="actions a a6"> <a className="btn btn--primary" href="https://www.billetweb.fr/tedxuttroyes-2027-10e-edition" target="_blank" rel="noopener">Réserver ma place</a> <a className="btn btn--ghost" href="/programme/">Voir le programme</a> </div>
             <p className="visually-hidden">Le compte à rebours est lancé : l'événement commence le jeudi 18 mars 2027 à 18h00.</p>
             <div className="ticker a a7" aria-hidden="true"> <span className="ticker-label">Temps restant</span> <span className="ticker-value" id="ticker-value">J-000 · 00:00:00</span> </div>
@@ -175,8 +175,8 @@ export default function Accueil() {
           <div className="mwrap">
             <p className="cote">Programme</p>
             <div className="colL">
-              <h2 className="mom-title">La soirée, réglée au quart d'heure</h2>
-              <p className="lead">L'Avant-Scène dès 18h00, ouverture à 19h30, premier talk à 19h45, fin des talks vers 22h30. La feuille de salle tient en six temps.</p>
+              <h2 className="mom-title">La soirée commence à&nbsp;18h00, en grand</h2>
+              <p className="lead">Une grande Avant-Scène lance la 10e édition : une heure et demie de rencontres, un cocktail d'accueil et un photo booth. La scène prend le relais à 19h30, pour six talks jusqu'à 22h30 environ.</p>
             </div>
             <ol className="tl" aria-label="Le déroulé de la soirée du 18 mars 2027">
               {DEROULE.map((e, i) => {

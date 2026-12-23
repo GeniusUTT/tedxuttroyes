@@ -1,6 +1,6 @@
 # Site TEDxUTTroyes 2027 : "Le relevé"
 
-Site de la dixième édition de TEDxUTTroyes (jeudi 18 mars 2027, portes à 18h00 avec L'Avant-Scène, ouverture à 19h30, premier talk à 19h45, Centre de Congrès de l'Aube, Troyes). Tout le site est une seule application Next.js (App Router, React, TypeScript) depuis le 2026-10-11 : un site vitrine, sans cookie ni base de données. L'espace connecté de l'équipe, des speakers et des prestataires (`/espace/`) a été retiré le 2026-12-23 ; son code reste dans l'historique git. Le site garde sa feuille unique et ses scripts en JavaScript pur, dans `public/assets/`.
+Site de la dixième édition de TEDxUTTroyes (jeudi 18 mars 2027, la soirée commence à 18h00 avec une grande Avant-Scène, la scène prend le relais à 19h30, premier talk à 19h45, Centre de Congrès de l'Aube, Troyes). Tout le site est une seule application Next.js (App Router, React, TypeScript) depuis le 2026-10-11 : un site vitrine, sans cookie ni base de données. L'espace connecté de l'équipe, des speakers et des prestataires (`/espace/`) a été retiré le 2026-12-23 ; son code reste dans l'historique git. Le site garde sa feuille unique et ses scripts en JavaScript pur, dans `public/assets/`.
 
 ## La direction artistique en deux mots
 
@@ -57,8 +57,8 @@ sources/
 public/
   robots.txt, sitemap.xml
   assets/
-    css/main-v20.css     Les mêmes, sans leurs commentaires, tirés des sources
-    js/main-v14.js       par scripts/epurer-assets.mjs : ne jamais les
+    css/main-v21.css     Les mêmes, sans leurs commentaires, tirés des sources
+    js/main-v15.js       par scripts/epurer-assets.mjs : ne jamais les
     js/line-v11.js       retoucher à la main
     js/map-v3.js
     js/reveal-v4.js

@@ -58,9 +58,9 @@ export default function Programme() {
     <Cadre actif={{ rubrique: "/programme/", courant: "page" }} invitation={false}>
       <Tete
         titre="Programme de la soirée du 18 mars 2027 | TEDxUTTroyes"
-        description="Jeudi 18 mars 2027 à Troyes : L'Avant-Scène dès 18h00, ouverture à 19h30, six talks, un entracte et une surprise. Déroulé, tarifs et infos pratiques."
+        description="Jeudi 18 mars 2027 à Troyes : la soirée commence à 18h00 avec une grande Avant-Scène, puis six talks et un entracte surprise. Déroulé, tarifs, accès."
         chemin="/programme/"
-        partage={{ ...PARTAGE_2027, description: "L'Avant-Scène dès 18h00, ouverture à 19h30, premier talk à 19h45, fin des talks vers 22h30. Venez vivre la 10e édition." }}
+        partage={{ ...PARTAGE_2027, description: "La soirée commence à 18h00 avec une grande Avant-Scène : rencontres, cocktail, photo booth. Six talks suivent dès 19h45." }}
       />
       <JsonLd donnees={EVENEMENT} />
 
@@ -71,7 +71,7 @@ export default function Programme() {
           <div className="sec-body">
             <h1 className="page-title a a2">Une soirée pour questionner vos limites</h1>
             <p className="soiree-date a a3"><time dateTime={instant('18h00')}>Jeudi 18 mars 2027</time>, de 18h00 à 22h30<br />Centre de Congrès de l'Aube, Troyes</p>
-            <p className="lead a a4">Six talks, des rencontres et une salle entière qui se pose la même question que vous.</p>
+            <p className="lead a a4">Tout commence à 18h00 avec une grande Avant-Scène : rencontres, cocktail et photo booth. Puis six talks, et une salle entière qui se pose la même question que vous.</p>
             <div className="actions a a5">
               <a className="btn btn--primary" href={BILLETTERIE} target="_blank" rel="noopener">Réserver ma place{NOUVELLE_FENETRE}</a>
               <a className="btn btn--ghost" href="#deroule">Voir le déroulé</a>
@@ -117,12 +117,12 @@ export default function Programme() {
           </div>
         </section>
 
-        <section className="sec" id="avant-scene" aria-labelledby="titre-avant-scene">
+        <section className="sec avant-scene" id="avant-scene" aria-labelledby="titre-avant-scene">
           <div className="inner">
-            <p className="cote">Dès 18h00</p>
+            <p className="cote">De 18h00 à 19h30</p>
             <div className="sec-body">
-              <h2 className="band-title" id="titre-avant-scene">La soirée commence à 18h00, pas à&nbsp;19h30</h2>
-              <p className="lead">L'Avant-Scène n'est pas une file d'attente : c'est le premier temps fort de la soirée. Venez tôt, vous en profiterez davantage.</p>
+              <h2 className="avant-scene-titre" id="titre-avant-scene">Une grande <span>Avant-Scène</span></h2>
+              <p className="lead">La soirée commence à 18h00, et elle commence fort. Pendant une heure et demie, le hall du Centre de Congrès de l'Aube est à vous : des rencontres, des découvertes, un cocktail et un photo booth. Venez dès l'ouverture des portes pour tout vivre.</p>
               <ul className="quatre" data-line-flank="">
                 {AVANT_SCENE.map((b) => (
                   <li key={b.titre}>

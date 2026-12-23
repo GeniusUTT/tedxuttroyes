@@ -2244,6 +2244,33 @@ body.nav-open {
   }
 }
 
+/* L'Avant-Scene : le plus grand titre de la page apres le seuil (demande de
+   Baptiste le 2026-12-23), la soiree commence a 18h00 et il faut que cela
+   se voie. */
+.sec.avant-scene {
+  padding-block: clamp(64px, 10vw, 128px);
+}
+
+.avant-scene-titre {
+  margin-bottom: 24px;
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 12.5vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--papier);
+}
+
+/* Le nom ne se coupe jamais a son trait d'union */
+.avant-scene-titre span {
+  white-space: nowrap;
+}
+
+.soiree .avant-scene .lead {
+  font-size: clamp(1.0625rem, 1.5vw, 1.3rem);
+  max-width: 56ch;
+}
+
 /* Les quatre raisons de venir des 18h00 */
 .quatre {
   display: grid;

@@ -36,7 +36,7 @@ export default function PageCachee() {
             <p className="ticker-label">La date</p>
             <p className="ticker-value">Jeudi 18 mars 2027</p>
             <div className="prose" data-line-flank="">
-              <p>18h00, Centre de Congrès de l'Aube, à Troyes. Depuis le mardi 10 novembre 2026, tout le site le dit : vous l'aviez su avant tout le monde.</p>
+              <p>Dès 18h00, Centre de Congrès de l'Aube, à Troyes. Depuis le mardi 10 novembre 2026, tout le site le dit : vous l'aviez su avant tout le monde.</p>
             </div>
           </div>
         </div>
