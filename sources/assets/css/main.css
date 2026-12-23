@@ -2380,24 +2380,74 @@ body.nav-open {
   margin-top: 24px;
 }
 
-/* La reservation toujours sous le pouce, sur telephone et tablette. Collante et
-   non fixe : elle garde sa place dans le flux a la fin de .soiree, donc
-   elle ne masque rien, n'apparait pas sur le seuil (qui a son bouton) et
-   s'efface d'elle-meme devant l'appel final. Aucun script. Le filet est
-   un pseudo-element : une bordure compterait comme un filet de page pour
-   line.js. */
+/* La reservation toujours sous le pouce, sur telephone et tablette. Un
+   seul bouton (demande de Baptiste le 2026-12-23) : celui de l'appel
+   final. Collant et non fixe, il attend au bas de l'ecran pendant toute
+   la lecture, puis se pose a sa place sous le titre et y reste. Il ne
+   masque rien et n'apparait pas sur le seuil, hors de .soiree. Il garde
+   la meme largeur dans les deux etats : la pose se fait sans saut.
+   main.js pose resa--posee a l'arrivee : le filet s'efface et la barre passe
+   sous la ligne, qui rejoint le bouton. Le filet est un pseudo-element :
+   une bordure compterait comme un filet de page pour line.js. */
+.band.band--haut {
+  padding-bottom: 6px;
+  border-bottom: 0;
+}
+
+.band.band--haut .band-title {
+  margin-bottom: 0;
+}
+
+.band.band--bas {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.band.band--bas .band-note {
+  margin-top: 0;
+  padding-top: 8px;
+}
+
 .resa-fixe {
-  display: none;
+  position: relative;
+  padding-block: 10px;
+  background-color: var(--surface);
+}
+
+.resa-fixe .btn {
+  height: 48px;
+  padding-block: 0;
+}
+
+/* La place exacte du bouton, une fois pose : la barre fait 10 px de
+   marge, 48 de bouton, 10 de marge (plus la zone sure du telephone). */
+.parcours .resa-prise[data-line] {
+  position: absolute;
+  bottom: calc(100% + 10px + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  width: 100%;
+  height: 48px;
+  pointer-events: none;
+}
+
+.band--bas .sec-body {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .parcours .resa-prise[data-line] {
+    bottom: calc(100% + 10px);
+    left: var(--body-pad);
+    width: 200px;
+  }
 }
 
 @media (max-width: 1023px) {
   .resa-fixe {
-    display: block;
     position: sticky;
     bottom: 0;
     z-index: 5;
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-    background-color: var(--noir);
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   }
 
   .resa-fixe::before {
@@ -2406,21 +2456,26 @@ body.nav-open {
     inset: 0 0 auto;
     height: 1px;
     background-color: rgba(237, 234, 228, 0.2);
+    transition: opacity 0.25s ease;
   }
 
   .resa-fixe .btn {
     display: flex;
   }
 
+  /* Posee : la barre se fond dans l'appel final. Elle repasse sous le
+     trait (z-index 1), qui rejoint alors le bouton (.inner, z-index 2). */
+  .resa-fixe.resa--posee {
+    z-index: auto;
+  }
+
+  .resa-fixe.resa--posee::before {
+    opacity: 0;
+  }
+
   /* Un lien atteint au clavier ne se cache pas derriere le bouton */
   html:has(.resa-fixe) {
     scroll-padding-bottom: 88px;
-  }
-}
-
-@media print {
-  .resa-fixe {
-    display: none;
   }
 }
 
@@ -4805,6 +4860,7 @@ details.faq[open] summary .icon {
    aucun debordement horizontal. */
 .hero,
 .band,
+.resa-fixe,
 .site-footer {
   margin-left: calc(-1 * var(--g-l, 0px));
   margin-right: calc(-1 * var(--g-r, 0px));

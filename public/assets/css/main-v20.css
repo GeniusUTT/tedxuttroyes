@@ -2031,18 +2031,63 @@ body.nav-open {
   margin-top: 24px;
 }
 
+.band.band--haut {
+  padding-bottom: 6px;
+  border-bottom: 0;
+}
+
+.band.band--haut .band-title {
+  margin-bottom: 0;
+}
+
+.band.band--bas {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.band.band--bas .band-note {
+  margin-top: 0;
+  padding-top: 8px;
+}
+
 .resa-fixe {
-  display: none;
+  position: relative;
+  padding-block: 10px;
+  background-color: var(--surface);
+}
+
+.resa-fixe .btn {
+  height: 48px;
+  padding-block: 0;
+}
+
+.parcours .resa-prise[data-line] {
+  position: absolute;
+  bottom: calc(100% + 10px + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  width: 100%;
+  height: 48px;
+  pointer-events: none;
+}
+
+.band--bas .sec-body {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .parcours .resa-prise[data-line] {
+    bottom: calc(100% + 10px);
+    left: var(--body-pad);
+    width: 200px;
+  }
 }
 
 @media (max-width: 1023px) {
   .resa-fixe {
-    display: block;
     position: sticky;
     bottom: 0;
     z-index: 5;
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-    background-color: var(--noir);
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   }
 
   .resa-fixe::before {
@@ -2051,20 +2096,23 @@ body.nav-open {
     inset: 0 0 auto;
     height: 1px;
     background-color: rgba(237, 234, 228, 0.2);
+    transition: opacity 0.25s ease;
   }
 
   .resa-fixe .btn {
     display: flex;
   }
 
+  .resa-fixe.resa--posee {
+    z-index: auto;
+  }
+
+  .resa-fixe.resa--posee::before {
+    opacity: 0;
+  }
+
   html:has(.resa-fixe) {
     scroll-padding-bottom: 88px;
-  }
-}
-
-@media print {
-  .resa-fixe {
-    display: none;
   }
 }
 
@@ -4065,6 +4113,7 @@ details.faq[open] summary .icon {
 
 .hero,
 .band,
+.resa-fixe,
 .site-footer {
   margin-left: calc(-1 * var(--g-l, 0px));
   margin-right: calc(-1 * var(--g-r, 0px));

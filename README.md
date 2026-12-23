@@ -57,8 +57,8 @@ sources/
 public/
   robots.txt, sitemap.xml
   assets/
-    css/main-v19.css     Les mêmes, sans leurs commentaires, tirés des sources
-    js/main-v13.js       par scripts/epurer-assets.mjs : ne jamais les
+    css/main-v20.css     Les mêmes, sans leurs commentaires, tirés des sources
+    js/main-v14.js       par scripts/epurer-assets.mjs : ne jamais les
     js/line-v11.js       retoucher à la main
     js/map-v3.js
     js/reveal-v4.js
