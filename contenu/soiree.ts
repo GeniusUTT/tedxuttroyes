@@ -64,8 +64,9 @@ export const DEROULE: readonly Etape[] = [
 
 // Les tarifs, en euros, tels que réglés sur Billetweb le 2026-12-23. Quand la
 // prévente d'un billet se termine, retirer sa ligne « prevente » : la page
-// n'affiche plus que le prix normal. Le billet « Étudiant Cotisant BDE » est
-// masqué sur Billetweb, il n'a pas à paraître ici.
+// n'affiche plus que le prix normal. Le billet « Étudiant Cotisant BDE »
+// était masqué sur Billetweb ce jour-là ; il est affiché ici à la demande de
+// Baptiste.
 export type Tarif = { nom: string; prix: number; prevente?: number; condition?: string };
 
 export const TARIFS: readonly { groupe: string; detail: string; vip?: boolean; billets: readonly Tarif[] }[] = [
@@ -75,6 +76,7 @@ export const TARIFS: readonly { groupe: string; detail: string; vip?: boolean; b
     billets: [
       { nom: 'Étudiant boursier', prix: 3, condition: '100 places, sur justificatif' },
       { nom: 'Étudiant', prix: 8, prevente: 5, condition: "Carte étudiante demandée à l'entrée" },
+      { nom: 'Étudiant cotisant BDE UTT', prix: 5 },
       { nom: 'Plein tarif', prix: 13, prevente: 10 },
     ],
   },
