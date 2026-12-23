@@ -1,6 +1,6 @@
 # Site TEDxUTTroyes 2027 : "Le relevé"
 
-Site de la dixième édition de TEDxUTTroyes (jeudi 18 mars 2027, portes à 18h00 avec L'Avant-Scène, talks à 19h30, Centre de Congrès de l'Aube, Troyes). Tout le site est une seule application Next.js (App Router, React, TypeScript) depuis le 2026-10-11 : un site vitrine, sans cookie ni base de données. L'espace connecté de l'équipe, des speakers et des prestataires (`/espace/`) a été retiré le 2026-12-23 ; son code reste dans l'historique git. Le site garde sa feuille unique et ses scripts en JavaScript pur, dans `public/assets/`.
+Site de la dixième édition de TEDxUTTroyes (jeudi 18 mars 2027, portes à 18h00 avec L'Avant-Scène, ouverture à 19h30, premier talk à 19h45, Centre de Congrès de l'Aube, Troyes). Tout le site est une seule application Next.js (App Router, React, TypeScript) depuis le 2026-10-11 : un site vitrine, sans cookie ni base de données. L'espace connecté de l'équipe, des speakers et des prestataires (`/espace/`) a été retiré le 2026-12-23 ; son code reste dans l'historique git. Le site garde sa feuille unique et ses scripts en JavaScript pur, dans `public/assets/`.
 
 ## La direction artistique en deux mots
 
@@ -57,8 +57,8 @@ sources/
 public/
   robots.txt, sitemap.xml
   assets/
-    css/main-v18.css     Les mêmes, sans leurs commentaires, tirés des sources
-    js/main-v12.js       par scripts/epurer-assets.mjs : ne jamais les
+    css/main-v19.css     Les mêmes, sans leurs commentaires, tirés des sources
+    js/main-v13.js       par scripts/epurer-assets.mjs : ne jamais les
     js/line-v11.js       retoucher à la main
     js/map-v3.js
     js/reveal-v4.js
@@ -134,7 +134,9 @@ Le build (`npm run build`) construit Next.js. Les redirections 301, les en-tête
 | Biographies courtes | 14 fiches speakers 2016 et 2017 | elles ont bien une bio depuis le 2026-08-18, mais courte (180 à 300 caractères) et ouverte sur une phrase de raccord fabriquée (« Sur la scène de TEDxUTTroyes 2016, autour du thème *Shape the future*, X a défendu l'idée « ... » »). Elles n'ont pas non plus de ligne `Domaine :`, contrairement aux quarante-sept autres. À reprendre au fil de l'eau, sur le modèle des fiches 2021 et 2023 : un `<p class="ed-meta">Domaine : ...</p>` en minuscule, puis deux ou trois paragraphes, dans `contenu/speakers.tsx` (champs `domaine` et `bio`). |
 | Playlists YouTube par édition | `app/(pages)/editions/[edition]/page.tsx` | aucune playlist n'existe côté chaîne : les liens pointent vers une recherche YouTube « TEDxUTTroyes + année ». À remplacer le jour où des playlists sont créées. |
 | Jeton Mapbox | `sources/assets/js/map.js` | le jeton public et le style rouge viennent du compte personnel `solene-drnx` (ancien site). Laissé tel quel à la demande de Baptiste le 2026-08-18 ; à basculer un jour sur un compte Mapbox de l'association, restreint au domaine tedxuttroyes.fr. |
-| Déroulé du jour J | `app/(pages)/programme/page.tsx` | horaires type (portes 18h00 avec L'Avant-Scène, talks 19h30, fin vers 22h30) à figer quand le programme sera arrêté. |
+| Déroulé du jour J | `contenu/soiree.ts` (lu par l'accueil et le programme) | horaires indicatifs (portes 18h00, ouverture 19h30, premier talk 19h45, fin des talks vers 22h30) à figer quand le programme sera arrêté. À reporter dans la FAQ, `app/_site/Agenda.tsx` et le fichier `.ics`. |
+| Tarifs | `contenu/soiree.ts` (`TARIFS`) | à la fin de la prévente d'un billet sur Billetweb, retirer sa valeur `prevente`. |
+| Photos de la soirée | `app/(pages)/programme/page.tsx` | aucune archive de L'Avant-Scène, du cocktail d'accueil, du photo booth ni du pot VIP ; rien non plus de 2025 et 2026. |
 | Image de partage (Open Graph) | `public/assets/img/og/og-2027-revele.jpg` | carte 1200x630 autour du X moiré de la dixième édition, avec le thème et la vraie date, en service depuis le 2026-11-11 (`PARTAGE_2027` dans `app/_site/Tete.tsx`). `og-2027-v2.jpg`, la version à date masquée, reste sur le serveur pour les partages déjà publiés. |
 
 Réglé le 2026-08-28 : les onze biographies manquantes (les sept fiches 2021, et Karim Hechmi, Léo Techmaker, Marcel Soh et Serge Rohmer pour 2023) ont été fournies par Baptiste et posées avec leur ligne `Domaine :`. Plus aucune fiche ne porte le texte de remplacement « Les archives du site n'ont pas conservé de biographie ».
