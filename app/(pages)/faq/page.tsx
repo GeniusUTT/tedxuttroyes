@@ -50,9 +50,9 @@ export default function Faq() {
             <div className="faq-group" data-line-flank="">
               <h2 className="h-md">Horaires</h2>
               <details className="faq">
-                <summary>À quelle heure faut-il arriver ?<svg className="icon" viewBox="0 0 24 24" aria-hidden="true"> <path d="M6 9l6 6 6-6" /> </svg></summary>
+                <summary>À quelle heure commence la soirée ?<svg className="icon" viewBox="0 0 24 24" aria-hidden="true"> <path d="M6 9l6 6 6-6" /> </svg></summary>
                 <div className="faq-a">
-                  <p>Les portes ouvrent à 18h00 avec L'Avant-Scène, des rencontres associatives et professionnelles dans le hall, la soirée s'ouvre à 19h30 et le premier talk commence à 19h45. Prévoyez d'être sur place au moins un quart d'heure avant l'ouverture. Le détail est sur la page <a href="/programme/">programme</a>.</p>
+                  <p>Dès 18h00 : c'est là que la soirée commence, avec une grande Avant-Scène dans le hall. Rencontres avec les associations de l'UTT et des entreprises, cocktail d'accueil, photo booth : comptez une heure et demie pour en profiter. La scène prend le relais à 19h30, et le premier talk commence à 19h45. Le détail est sur la page <a href="/programme/">programme</a>.</p>
                 </div>
               </details>
               <details className="faq">

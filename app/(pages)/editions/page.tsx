@@ -60,7 +60,7 @@ export default function RegistreDesEditions() {
 
       <Bandeau
         titre="Le registre attend sa dixième ligne."
-        lead={<>Elle s'écrira le 18 mars 2027, devant 750 personnes.</>}
+        lead={<>Elle s'écrira le 18 mars 2027, devant 750 personnes. La soirée commence à 18h00, avec une grande Avant-Scène.</>}
       />
     </Cadre>
   );

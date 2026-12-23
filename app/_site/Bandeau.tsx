@@ -47,7 +47,7 @@ export function BandeauRegistre() {
   return (
     <Bandeau
       titre={<>La dixième ligne du registre s'écrira le 18 mars 2027.</>}
-      lead={<>Franchir ou s'adapter&nbsp;? 750 fauteuils au Centre de Congrès de l'Aube pour en décider.</>}
+      lead={<>Franchir ou s'adapter&nbsp;? 750 fauteuils au Centre de Congrès de l'Aube pour en décider. La soirée commence à 18h00, avec une grande Avant-Scène.</>}
     />
   );
 }

@@ -1,6 +1,6 @@
 import { BILLETTERIE, NOS_LIENS } from './liens';
 
-// L'en-tête et le menu mobile du site public. main-v14.js les anime (header au
+// L'en-tête et le menu mobile du site public. main-v15.js les anime (header au
 // défilement, ouverture du menu) : rien ici n'est interactif côté React.
 
 const NAVIGATION = [
@@ -22,7 +22,7 @@ export type Actif = { rubrique: Rubrique; courant: 'page' | 'true' };
 
 // La date dans le pied du menu mobile.
 const DATE = 'Jeudi 18 mars 2027';
-const LIEU = " · 18h00 · Centre de Congrès de l'Aube, Troyes";
+const LIEU = " · dès 18h00 · Centre de Congrès de l'Aube, Troyes";
 
 export function EnTete({ actif }: { actif?: Actif }) {
   const courant = (href: string) => (actif?.rubrique === href ? actif.courant : undefined);

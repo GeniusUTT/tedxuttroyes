@@ -67,7 +67,7 @@ export default function HallOfFame() {
 
       <Bandeau
         titre="Soixante et une voix sont passées par cette scène."
-        lead={<>La dixième édition en ajoutera six, le 18 mars 2027, devant 750 personnes.</>}
+        lead={<>La dixième édition en ajoutera six, le 18 mars 2027, devant 750 personnes. La soirée commence à 18h00, avec une grande Avant-Scène.</>}
       />
     </Cadre>
   );
