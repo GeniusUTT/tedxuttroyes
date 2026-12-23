@@ -52,13 +52,13 @@ export default function Faq() {
               <details className="faq">
                 <summary>À quelle heure faut-il arriver ?<svg className="icon" viewBox="0 0 24 24" aria-hidden="true"> <path d="M6 9l6 6 6-6" /> </svg></summary>
                 <div className="faq-a">
-                  <p>Les portes ouvrent à 18h00 avec L'Avant-Scène, des rencontres associatives et professionnelles dans le hall, et les talks commencent à 19h30 précises. Prévoyez d'être sur place au moins un quart d'heure avant les talks.</p>
+                  <p>Les portes ouvrent à 18h00 avec L'Avant-Scène, des rencontres associatives et professionnelles dans le hall, la soirée s'ouvre à 19h30 et le premier talk commence à 19h45. Prévoyez d'être sur place au moins un quart d'heure avant l'ouverture. Le détail est sur la page <a href="/programme/">programme</a>.</p>
                 </div>
               </details>
               <details className="faq">
                 <summary>À quelle heure se termine la soirée ?<svg className="icon" viewBox="0 0 24 24" aria-hidden="true"> <path d="M6 9l6 6 6-6" /> </svg></summary>
                 <div className="faq-a">
-                  <p>La soirée se termine autour de 22h30, suivie d'un moment d'échange avec les intervenantes et intervenants dans le hall jusqu'à minuit.</p>
+                  <p>Les talks se terminent vers 22h30. La soirée se poursuit ensuite par un pot avec les speakers, réservé aux billets VIP.</p>
                 </div>
               </details>
             </div>

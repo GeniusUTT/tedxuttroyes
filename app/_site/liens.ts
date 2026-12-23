@@ -15,10 +15,10 @@ export const CONTACT = 'geniusutt@utt.fr';
 // numéro. Leurs sources commentées vivent dans sources/assets/ ; les fichiers
 // servis, sans commentaires, en sont tirés par scripts/epurer-assets.mjs, qui
 // lit les noms ici.
-export const FEUILLE = '/assets/css/main-v18.css';
+export const FEUILLE = '/assets/css/main-v19.css';
 
 export const SCRIPTS = {
-  principal: '/assets/js/main-v12.js',
+  principal: '/assets/js/main-v13.js',
   ligne: '/assets/js/line-v11.js',
   carte: '/assets/js/map-v3.js',
 } as const;

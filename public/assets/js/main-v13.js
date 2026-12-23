@@ -400,6 +400,40 @@
     }
   }
 
+  var soir = doc.querySelector(".soir");
+  if (soir) {
+    var soirLarge = window.matchMedia("(min-width: 1024px)");
+    var soirEtapes = soir.querySelectorAll(".soir-etape");
+    var soirRaf = 0;
+
+    var soirSuivre = function () {
+      soirRaf = 0;
+      if (!soirLarge.matches || reduceMotion.matches) {
+        soir.classList.remove("soir--vive");
+        return;
+      }
+      soir.classList.add("soir--vive");
+      var pointe = window.innerHeight * 0.55;
+      var boite = soir.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (pointe - boite.top) / Math.max(1, boite.height)));
+      soir.style.setProperty("--soir-p", p.toFixed(4));
+      for (var i = 0; i < soirEtapes.length; i++) {
+        var pastille = soirEtapes[i].querySelector(".tl-dot").getBoundingClientRect();
+        soirEtapes[i].classList.toggle("is-on", pastille.top + pastille.height / 2 <= pointe);
+      }
+    };
+
+    var soirDemander = function () {
+      if (!soirRaf) {
+        soirRaf = window.requestAnimationFrame(soirSuivre);
+      }
+    };
+
+    window.addEventListener("scroll", soirDemander, { passive: true });
+    window.addEventListener("resize", soirDemander, { passive: true });
+    soirDemander();
+  }
+
   var invite = doc.getElementById("invite");
   if (invite) {
     var INVITE_CLE = "tedx-invite-vue";

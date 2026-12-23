@@ -1,8 +1,8 @@
-import { Bandeau } from '../_site/Bandeau';
+import { DEROULE, EVENEMENT, instant } from '../../contenu/soiree';
+import { Agenda } from '../_site/Agenda';
 import { FondMarque } from '../_site/Cadre';
 import { EnTete } from '../_site/EnTete';
 import { Invitation } from '../_site/Invitation';
-import { BILLETTERIE, INSTAGRAM, LINKEDIN, SITE } from '../_site/liens';
 import { PiedDePage } from '../_site/PiedDePage';
 import { JsonLd, PARTAGE_2027, Tete } from '../_site/Tete';
 
@@ -21,6 +21,16 @@ import { JsonLd, PARTAGE_2027, Tete } from '../_site/Tete';
 const SOURCE_DU_VOILE =
   'try { var vm = document.querySelector(".voile-mark--trace"), vh = document.documentElement; if (vm && vh.classList.contains("voile-on") && !vh.classList.contains("voile-court")) { vm.src = vm.getAttribute("data-src") } } catch (e) { }';
 
+// Les illustrations du déroulé, dans l'ordre de DEROULE.
+const PHOTOS_DU_DEROULE = [
+  { nom: 'recrutement', largeur: 980, hauteur: 490 },
+  { nom: 'ouverture', largeur: 1200, hauteur: 600 },
+  { nom: 'talk1', largeur: 1200, hauteur: 600 },
+  { nom: 'entracte', largeur: 1200, hauteur: 600 },
+  { nom: 'talk2', largeur: 1200, hauteur: 600 },
+  { nom: 'cocktail', largeur: 1200, hauteur: 600 },
+];
+
 export default function Accueil() {
   return (
     <>
@@ -33,35 +43,7 @@ export default function Accueil() {
           description: "La dixième édition de TEDxUTTroyes explore la limite. Jeudi 18 mars 2027, 18h00, Centre de Congrès de l'Aube, Troyes.",
         }}
       />
-      <JsonLd
-        donnees={{
-          '@context': 'https://schema.org',
-          '@type': 'Event',
-          name: "TEDxUTTroyes 2027 : Franchir ou s'adapter ?",
-          description: "Dixième édition de TEDxUTTroyes autour du thème de la limite : franchir ou s'adapter ? Talks en direct et vidéos de conférences TED au Centre de Congrès de l'Aube, à Troyes.",
-          startDate: '2027-03-18T18:00:00+01:00',
-          doorTime: '2027-03-18T18:00:00+01:00',
-          endDate: '2027-03-19T00:00:00+01:00',
-          eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-          eventStatus: 'https://schema.org/EventScheduled',
-          location: {
-            '@type': 'Place',
-            name: "Centre de Congrès de l'Aube",
-            address: {
-              '@type': 'PostalAddress',
-              streetAddress: '2 rue Pierre Labonde',
-              addressLocality: 'Troyes',
-              postalCode: '10000',
-              addressCountry: 'FR',
-            },
-            geo: { '@type': 'GeoCoordinates', latitude: 48.298433, longitude: 4.077912 },
-          },
-          image: [SITE + PARTAGE_2027.image],
-          organizer: { '@type': 'Organization', name: 'TEDxUTTroyes', url: `${SITE}/`, sameAs: [INSTAGRAM, LINKEDIN] },
-          offers: { '@type': 'Offer', url: BILLETTERIE, priceCurrency: 'EUR', availability: 'https://schema.org/PreOrder' },
-          maximumAttendeeCapacity: 750,
-        }}
-      />
+      <JsonLd donnees={EVENEMENT} />
 
       <a className="skip-link" href="#contenu">Aller au contenu</a>
 
@@ -102,27 +84,7 @@ export default function Accueil() {
             <p className="visually-hidden">Le compte à rebours est lancé : l'événement commence le jeudi 18 mars 2027 à 18h00.</p>
             <div className="ticker a a7" aria-hidden="true"> <span className="ticker-label">Temps restant</span> <span className="ticker-value" id="ticker-value">J-000 · 00:00:00</span> </div>
             <div className="ticker-cal a a7">
-              {/* Les logos des trois agendas (tracés de Simple Icons, CC0), en
-                  aplat comme celui d'Instagram : des marques de tiers, pas des
-                  dessins du site. Le nom de chacun est dans aria-label. */}
-              <p className="cal-titre" id="cal-titre">Ajouter à mon agenda</p>
-              <ul className="cal-list" aria-labelledby="cal-titre">
-                <li>
-                  <a className="cal-lien" href={"https://calendar.google.com/calendar/render?action=TEMPLATE&text=TEDxUTTroyes%202027%20%3A%20Franchir%20ou%20s%27adapter%20%3F&dates=20270318T170000Z%2F20270318T230000Z&details=Dixi%C3%A8me%20%C3%A9dition%20de%20TEDxUTTroyes%2C%20autour%20du%20th%C3%A8me%20de%20la%20limite%20%3A%20franchir%20ou%20s%27adapter%20%3F%0A%0A18h00%20%3A%20L%27Avant-Sc%C3%A8ne%2C%20rencontres%20associatives%20et%20professionnelles%0A19h30%20%3A%20ouverture%20de%20la%20soir%C3%A9e%2C%20six%20talks%20en%20deux%20sessions%20et%20un%20entracte%0A22h30%20%3A%20pot%20VIP%2C%20rencontre%20avec%20les%20intervenantes%20et%20intervenants%20jusqu%27%C3%A0%20minuit%0A%0A750%20places%20au%20Centre%20de%20Congr%C3%A8s%20de%20l%27Aube%2C%20%C3%A0%20Troyes.%0AProgramme%20%3A%20https%3A%2F%2Ftedxuttroyes.fr%2Fprogramme%2F%0ABilletterie%20%3A%20https%3A%2F%2Fwww.billetweb.fr%2Ftedxuttroyes-2027-10e-edition&location=Centre%20de%20Congr%C3%A8s%20de%20l%27Aube%2C%202%20rue%20Pierre%20Labonde%2C%2010000%20Troyes"} target="_blank" rel="noopener" aria-label="Google Agenda (nouvelle fenêtre)" title="Google Agenda">
-                    <svg className="cal-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z" /></svg>
-                  </a>
-                </li>
-                <li>
-                  <a className="cal-lien" href="/assets/agenda/tedxuttroyes-2027.ics" aria-label="Apple Calendrier" title="Apple Calendrier">
-                    <svg className="cal-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" /></svg>
-                  </a>
-                </li>
-                <li>
-                  <a className="cal-lien" href="/assets/agenda/tedxuttroyes-2027.ics" aria-label="Samsung Calendrier" title="Samsung Calendrier">
-                    <svg className="cal-logo cal-logo--mot" viewBox="0 10.1 24 3.8" aria-hidden="true" focusable="false"><path d="M19.8166 10.2808l.0459 2.6934h-.023l-.7793-2.6934h-1.2837v3.3925h.8481l-.0458-2.785h.023l.8366 2.785h1.2264v-3.3925zm-16.149 0l-.6418 3.427h.9284l.4699-3.1175h.0229l.4585 3.1174h.9169l-.6304-3.4269zm5.1805 0l-.424 2.6132h-.023l-.424-2.6132H6.5788l-.0688 3.427h.8596l.023-3.0832h.0114l.573 3.0831h.8711l.5731-3.083h.023l.0228 3.083h.8596l-.0802-3.4269zm-7.2664 2.4527c.0343.0802.0229.1949.0114.2522-.0229.1146-.1031.2292-.3324.2292-.2177 0-.3438-.126-.3438-.3095v-.3323H0v.2636c0 .7679.6074.9971 1.2493.9971.6189 0 1.1346-.2178 1.2149-.7794.0458-.298.0114-.4928 0-.5616-.1605-.722-1.467-.9283-1.5588-1.3295-.0114-.0688-.0114-.1375 0-.1834.023-.1146.1032-.2292.3095-.2292.2063 0 .321.126.321.3095v.2063h.8595v-.2407c0-.745-.6762-.8596-1.1576-.8596-.6074 0-1.1117.2063-1.2034.7564-.023.149-.0344.2866.0114.4585.1376.7106 1.364.9169 1.5358 1.3524m11.152 0c.0343.0803.0228.1834.0114.2522-.023.1146-.1032.2292-.3324.2292-.2178 0-.3438-.126-.3438-.3095v-.3323h-.917v.2636c0 .7564.596.9857 1.2379.9857.6189 0 1.1232-.2063 1.2034-.7794.0459-.298.0115-.4814 0-.5616-.1375-.7106-1.4327-.9284-1.5243-1.318-.0115-.0688-.0115-.1376 0-.1835.0229-.1146.1031-.2292.3094-.2292.1948 0 .321.126.321.3095v.2063h.848v-.2407c0-.745-.6647-.8596-1.146-.8596-.6075 0-1.1004.1948-1.192.7564-.023.149-.023.2866.0114.4585.1376.7106 1.341.9054 1.513 1.3524m2.8882.4585c.2407 0 .3094-.1605.3323-.2522.0115-.0343.0115-.0917.0115-.126v-2.533h.871v2.4642c0 .0688 0 .1948-.0114.2292-.0573.6419-.5616.8482-1.192.8482-.6303 0-1.1346-.2063-1.192-.8482 0-.0344-.0114-.1604-.0114-.2292v-2.4642h.871v2.533c0 .0458 0 .0916.0115.126 0 .0917.0688.2522.3095.2522m7.1518-.0344c.2522 0 .3324-.1605.3553-.2522.0115-.0343.0115-.0917.0115-.126v-.4929h-.3553v-.5043H24v.917c0 .0687 0 .1145-.0115.2292-.0573.6303-.596.8481-1.2034.8481-.6075 0-1.1461-.2178-1.2034-.8481-.0115-.1147-.0115-.1605-.0115-.2293v-1.444c0-.0574.0115-.172.0115-.2293.0802-.6419.596-.8482 1.2034-.8482s1.1347.2063 1.2034.8482c.0115.1031.0115.2292.0115.2292v.1146h-.8596v-.1948s0-.0803-.0115-.1261c-.0114-.0802-.0802-.2521-.3438-.2521-.2521 0-.321.1604-.3438.2521-.0115.0458-.0115.1032-.0115.1605v1.5702c0 .0458 0 .0916.0115.126 0 .0917.0917.2522.3323.2522" /></svg>
-                  </a>
-                </li>
-              </ul>
+              <Agenda />
             </div>
           </div>
         </section>
@@ -214,75 +176,26 @@ export default function Accueil() {
             <p className="cote">Programme</p>
             <div className="colL">
               <h2 className="mom-title">La soirée, réglée au quart d'heure</h2>
-              <p className="lead">L'Avant-Scène dès 18h00, premier talk à 19h30, dernier talk à 22h30. La feuille de salle tient en 6 temps.</p>
+              <p className="lead">L'Avant-Scène dès 18h00, ouverture à 19h30, premier talk à 19h45, fin des talks vers 22h30. La feuille de salle tient en six temps.</p>
             </div>
             <ol className="tl" aria-label="Le déroulé de la soirée du 18 mars 2027">
-              <li className="tl-row">
-                <div className="tl-left">
-                  <figure className="tl-ph" aria-hidden="true"> <img src="/assets/img/recrutement-980.webp" srcSet="/assets/img/recrutement-600.webp 600w, /assets/img/recrutement-980.webp 980w" sizes="(min-width: 1024px) 300px, 260px" alt="" width="980" height="490" loading="lazy" /> </figure>
-                  <span className="tl-time">18h00</span>
-                </div>
-                <span className="tl-dot" aria-hidden="true" />
-                <div className="tl-body">
-                  <p className="tl-title">L'Avant-Scène</p>
-                  <p className="tl-desc">Rencontres associatives et professionnelles dans le hall : associations de l'UTT, entreprises (CV, stages, alternances), cocktail d'accueil et photo booth.</p>
-                </div>
-              </li>
-              <li className="tl-row">
-                <div className="tl-left">
-                  <figure className="tl-ph" aria-hidden="true"> <img src="/assets/img/ouverture-1200.webp" srcSet="/assets/img/ouverture-600.webp 600w, /assets/img/ouverture-1200.webp 1200w" sizes="(min-width: 1024px) 300px, 260px" alt="" width="1200" height="600" loading="lazy" /> </figure>
-                  <span className="tl-time">19h30</span>
-                </div>
-                <span className="tl-dot" aria-hidden="true" />
-                <div className="tl-body">
-                  <p className="tl-title">Ouverture de la soirée</p>
-                  <p className="tl-desc">Le thème est posé : franchir ou s'adapter&nbsp;?</p>
-                </div>
-              </li>
-              <li className="tl-row">
-                <div className="tl-left">
-                  <figure className="tl-ph" aria-hidden="true"> <img src="/assets/img/talk1-1200.webp" srcSet="/assets/img/talk1-600.webp 600w, /assets/img/talk1-1200.webp 1200w" sizes="(min-width: 1024px) 300px, 260px" alt="" width="1200" height="600" loading="lazy" /> </figure>
-                  <span className="tl-time">19h45</span>
-                </div>
-                <span className="tl-dot" aria-hidden="true" />
-                <div className="tl-body">
-                  <p className="tl-title">Première session de talks</p>
-                  <p className="tl-desc">Trois premières prises de parole.</p>
-                </div>
-              </li>
-              <li className="tl-row">
-                <div className="tl-left">
-                  <figure className="tl-ph" aria-hidden="true"> <img src="/assets/img/entracte-1200.webp" srcSet="/assets/img/entracte-600.webp 600w, /assets/img/entracte-1200.webp 1200w" sizes="(min-width: 1024px) 300px, 260px" alt="" width="1200" height="600" loading="lazy" /> </figure>
-                  <span className="tl-time">20h50</span>
-                </div>
-                <span className="tl-dot" aria-hidden="true" />
-                <div className="tl-body">
-                  <p className="tl-title">Entracte</p>
-                  <p className="tl-desc">Trente minutes pour confronter les premières idées, après une petite surprise.</p>
-                </div>
-              </li>
-              <li className="tl-row">
-                <div className="tl-left">
-                  <figure className="tl-ph" aria-hidden="true"> <img src="/assets/img/talk2-1200.webp" srcSet="/assets/img/talk2-600.webp 600w, /assets/img/talk2-1200.webp 1200w" sizes="(min-width: 1024px) 300px, 260px" alt="" width="1200" height="600" loading="lazy" /> </figure>
-                  <span className="tl-time">21h20</span>
-                </div>
-                <span className="tl-dot" aria-hidden="true" />
-                <div className="tl-body">
-                  <p className="tl-title">Seconde session de talks</p>
-                  <p className="tl-desc">Trois prises de parole pour finir de faire le tour de la ligne.</p>
-                </div>
-              </li>
-              <li className="tl-row">
-                <div className="tl-left">
-                  <figure className="tl-ph" aria-hidden="true"> <img src="/assets/img/cocktail-1200.webp" srcSet="/assets/img/cocktail-600.webp 600w, /assets/img/cocktail-1200.webp 1200w" sizes="(min-width: 1024px) 300px, 260px" alt="" width="1200" height="600" loading="lazy" /> </figure>
-                  <span className="tl-time">22h30</span>
-                </div>
-                <span className="tl-dot" aria-hidden="true" />
-                <div className="tl-body">
-                  <p className="tl-title">Pot VIP</p>
-                  <p className="tl-desc">Un moment privilégié pour rencontrer les intervenantes et intervenants autour d'un verre.</p>
-                </div>
-              </li>
+              {DEROULE.map((e, i) => {
+                const { nom, largeur, hauteur } = PHOTOS_DU_DEROULE[i]!;
+                const src = `/assets/img/${nom}-${largeur}.webp`;
+                return (
+                  <li className="tl-row" key={e.heure}>
+                    <div className="tl-left">
+                      <figure className="tl-ph" aria-hidden="true"> <img src={src} srcSet={`/assets/img/${nom}-600.webp 600w, ${src} ${largeur}w`} sizes="(min-width: 1024px) 300px, 260px" alt="" width={largeur} height={hauteur} loading="lazy" /> </figure>
+                      <time className="tl-time" dateTime={instant(e.heure)}>{e.heure}</time>
+                    </div>
+                    <span className="tl-dot" aria-hidden="true" />
+                    <div className="tl-body">
+                      <p className="tl-title">{e.titre}</p>
+                      <p className="tl-desc">{e.resume}</p>
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
             <p className="more-row"> <a className="link-more" href="/programme/">Lire la feuille de salle complète <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"> <path d="M9 18l6-6-6-6" /> </svg> </a> </p>
           </div>
