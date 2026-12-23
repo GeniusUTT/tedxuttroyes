@@ -23,7 +23,7 @@
     "@aws-sdk/s3-presigned-post": "3.1149.0",
     "@aws-sdk/s3-request-presigner": "3.1149.0",
     "@neondatabase/serverless": "1.2.0",
-    "better-auth": "1.7.7",
+    "better-auth": "1.7.31",
     "drizzle-orm": "0.45.4",
     "next": "16.4.5",
     "nodemailer": "10.1.4",
