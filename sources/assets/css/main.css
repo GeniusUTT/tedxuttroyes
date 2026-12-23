@@ -1163,55 +1163,64 @@ body.nav-open {
   white-space: nowrap;
 }
 
-/* Ajouter le rendez-vous a son agenda : discret sous le telescripteur,
-   il ne doit pas pousser le seuil hors de l'ecran. Le bouton ouvre un
-   choix natif (details/summary, comme la FAQ) entre les trois agendas :
-   Google par URL, Apple et Samsung par fichier .ics. Referme, il ne
-   coute que la hauteur du bouton. */
+/* Ajouter le rendez-vous a son agenda : trois logos toujours visibles
+   (demande de Baptiste le 2026-12-23, a la place d'un bouton qui ouvrait
+   une liste). Google par URL, Apple et Samsung par fichier .ics. Chaque
+   case garde 44 px de haut, la cible tactile. Le libelle passe au-dessus
+   quand la largeur manque. */
 .ticker-cal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
   margin-top: 14px;
 }
 
-.cal summary {
-  cursor: pointer;
-  list-style: none;
-}
-
-.cal summary::-webkit-details-marker {
-  display: none;
+.cal-titre {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--encre);
 }
 
 .cal-list {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  margin: 12px 0 0;
+  gap: 8px;
+  margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
-/* Les trois calendriers s'empilent : en ligne, ils se renvoyaient a la
-   ligne en rangees de 23 px separees par 20 px, sous la cible tactile
-   de 44 px et trop serrees pour le pouce. Empiles, chaque lien fait une
-   rangee de 46 px de haut, le filet passe sous le texte a 11 px et se
-   lit comme une separation de rangee. */
-.cal-list a {
-  display: block;
-  padding: 14px 0 11px;
-  color: var(--encre-2);
-  text-decoration: none;
-  border-bottom: 1px solid var(--filet);
-}
-
-.cal-list a:hover,
-.cal-list a:focus-visible {
+.cal-lien {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 11px;
   color: var(--papier);
-  border-bottom-color: var(--rouge-vif);
+  border: 1px solid rgba(237, 234, 228, 0.28);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.cal-lien:hover,
+.cal-lien:focus-visible {
+  color: var(--rouge-vif);
+  border-color: var(--rouge-vif);
+}
+
+.cal-logo {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* Samsung n'a pas de symbole, seulement son nom : la case s'elargit. */
+.cal-logo--mot {
+  width: 70px;
+  height: 11px;
 }
 
 /* Ecran court (portable 720p, telephone compact) : le seuil se resserre
@@ -1270,13 +1279,6 @@ body.nav-open {
 
   .hero-meta {
     margin-bottom: 14px;
-  }
-
-  /* Le bouton d'agenda passe sur deux lignes sous 400 px : on lui retire
-     le rembourrage superflu plutot que de raccourcir son libelle. */
-  .ticker-cal .btn {
-    min-height: 38px;
-    padding: 6px 14px;
   }
 }
 
