@@ -9,8 +9,7 @@ import { INSTAGRAM } from './liens';
 // dans les mentions légales). Elle vit hors de .jscroll sur l'accueil : un
 // élément fixe posé dedans suivrait le wrapper translaté.
 //
-// Absente de la page cachée (un partage publierait son adresse) et de
-// l'espace connecté.
+// Absente de la page cachée (un partage publierait son adresse).
 
 export function Invitation() {
   return (

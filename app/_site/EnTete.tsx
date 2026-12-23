@@ -24,11 +24,8 @@ export type Actif = { rubrique: Rubrique; courant: 'page' | 'true' };
 const DATE = 'Jeudi 18 mars 2027';
 const LIEU = " · 18h00 · Centre de Congrès de l'Aube, Troyes";
 
-// L'espace connecté reprend cet en-tête tel quel : « espace » marque alors
-// son bouton comme la rubrique courante.
-export function EnTete({ actif, espace = false }: { actif?: Actif; espace?: boolean }) {
+export function EnTete({ actif }: { actif?: Actif }) {
   const courant = (href: string) => (actif?.rubrique === href ? actif.courant : undefined);
-  const dansEspace = espace ? 'page' as const : undefined;
   return (
     <>
       <header className="site-header">
@@ -42,7 +39,6 @@ export function EnTete({ actif, espace = false }: { actif?: Actif; espace?: bool
               <a key={l.href} href={l.href} aria-current={courant(l.href)}>{l.texte}</a>
             ))}
             <a className="btn btn--ghost btn--sm" href={NOS_LIENS} target="_blank" rel="noopener">Nos liens</a>
-            <a className="btn btn--ghost btn--sm" href="/espace/" aria-current={dansEspace}>Espace</a>
             <a className="btn btn--primary btn--sm" href={BILLETTERIE} target="_blank" rel="noopener">Billetterie</a>
           </nav>
 
@@ -68,7 +64,6 @@ export function EnTete({ actif, espace = false }: { actif?: Actif; espace?: bool
         </nav>
         <div className="mobile-menu-foot">
           <a className="btn btn--ghost" href={NOS_LIENS} target="_blank" rel="noopener">Nos liens</a>
-          <a className="btn btn--ghost" href="/espace/" aria-current={dansEspace}>Espace speakers et équipe</a>
           <a className="btn btn--primary" href={BILLETTERIE} target="_blank" rel="noopener">Réserver ma place</a>
           <p className="mobile-menu-date">
             {DATE}
