@@ -962,6 +962,27 @@ body.nav-open {
   color: var(--rouge-vif);
 }
 
+.journey .hero-fig,
+.journey .hero-meta {
+  font-family: var(--font-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+@media (min-height: 661px) {
+  .journey .hero-fig {
+    font-size: clamp(1rem, 1.2vw, 1.1875rem);
+    line-height: 1.5;
+    color: var(--encre);
+  }
+
+  .journey .hero-meta {
+    font-size: clamp(1rem, 1.1vw, 1.125rem);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+}
+
 .ticker {
   display: none;
 }
@@ -993,44 +1014,57 @@ body.nav-open {
 }
 
 .ticker-cal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
   margin-top: 14px;
 }
 
-.cal summary {
-  cursor: pointer;
-  list-style: none;
-}
-
-.cal summary::-webkit-details-marker {
-  display: none;
+.cal-titre {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--encre);
 }
 
 .cal-list {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  margin: 12px 0 0;
+  gap: 8px;
+  margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
-.cal-list a {
-  display: block;
-  padding: 14px 0 11px;
-  color: var(--encre-2);
-  text-decoration: none;
-  border-bottom: 1px solid var(--filet);
-}
-
-.cal-list a:hover,
-.cal-list a:focus-visible {
+.cal-lien {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 11px;
   color: var(--papier);
-  border-bottom-color: var(--rouge-vif);
+  border: 1px solid rgba(237, 234, 228, 0.28);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.cal-lien:hover,
+.cal-lien:focus-visible {
+  color: var(--rouge-vif);
+  border-color: var(--rouge-vif);
+}
+
+.cal-logo {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.cal-logo--mot {
+  width: 70px;
+  height: 11px;
 }
 
 @media (max-height: 820px) {
@@ -1078,11 +1112,6 @@ body.nav-open {
 
   .hero-meta {
     margin-bottom: 14px;
-  }
-
-  .ticker-cal .btn {
-    min-height: 38px;
-    padding: 6px 14px;
   }
 }
 
