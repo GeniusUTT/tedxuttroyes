@@ -50,10 +50,6 @@ export default function MentionsLegales() {
               <p>La page d'accueil affiche une carte interactive fournie par Mapbox (Mapbox Inc., États-Unis). Les données cartographiques ne sont chargées depuis les serveurs de Mapbox qu'au moment où la carte approche de l'écran ; Mapbox reçoit alors votre adresse IP et des données techniques liées à l'affichage de la carte. Sans JavaScript, un plan dessiné localement s'affiche à la place et aucune requête n'est envoyée.</p>
               <p>Les pages d'archives des speakers intègrent un lecteur vidéo YouTube en mode de confidentialité renforcée (youtube-nocookie.com, Google Ireland Ltd.). Le lecteur est chargé en différé : au moment où il s'affiche puis lors de la lecture, Google reçoit votre adresse IP et des données techniques. Tant que la vidéo n'est pas lue, aucun cookie n'est déposé.</p>
               <p>La billetterie est opérée par Billetweb, sur son propre site : Billetweb est responsable des traitements de données qu'il réalise. Les e-mails envoyés à l'adresse de contact ne sont utilisés que pour vous répondre.</p>
-
-              <h2>Ancien espace connecté</h2>
-              <p>Une partie du site, l'espace connecté, servait à l'équipe d'organisation, aux speakers et aux prestataires de l'événement à échanger les documents de préparation. Elle est désormais fermée, et avec elle le seul cookie que le site déposait.</p>
-              <p>Pour toute question sur les données qui y avaient été déposées, ou pour exercer vos droits (accès, rectification, effacement, opposition, limitation), écrivez à {CONTACT_LIEN}. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
             </div>
           </div>
         </div>
