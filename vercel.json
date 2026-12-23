@@ -3,11 +3,5 @@
   "framework": "nextjs",
   "regions": [
     "fra1"
-  ],
-  "crons": [
-    {
-      "path": "/espace/api/taches/quotidiennes/",
-      "schedule": "0 3 * * *"
-    }
   ]
 }

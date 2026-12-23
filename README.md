@@ -1,6 +1,6 @@
 # Site TEDxUTTroyes 2027 : "Le relevé"
 
-Site de la dixième édition de TEDxUTTroyes (jeudi 18 mars 2027, portes à 18h00 avec L'Avant-Scène, talks à 19h30, Centre de Congrès de l'Aube, Troyes). Tout le site est une seule application Next.js (App Router, React, TypeScript) depuis le 2026-10-11 : le site public, sans cookie, et l'espace connecté de l'équipe et des speakers (`/espace/`, voir « Espace connecté » plus bas). Le site public garde sa feuille unique et ses scripts en JavaScript pur, dans `public/assets/`.
+Site de la dixième édition de TEDxUTTroyes (jeudi 18 mars 2027, portes à 18h00 avec L'Avant-Scène, talks à 19h30, Centre de Congrès de l'Aube, Troyes). Tout le site est une seule application Next.js (App Router, React, TypeScript) depuis le 2026-10-11 : un site vitrine, sans cookie ni base de données. L'espace connecté de l'équipe, des speakers et des prestataires (`/espace/`) a été retiré le 2026-12-23 ; son code reste dans l'historique git. Le site garde sa feuille unique et ses scripts en JavaScript pur, dans `public/assets/`.
 
 ## La direction artistique en deux mots
 
@@ -36,7 +36,6 @@ app/
                          (bas de page et prise de la ligne), liens.ts
                          (billetterie, réseaux,
                          noms des scripts), ScriptsDuSite
-  (espace)/              L'espace connecté
 contenu/
   speakers.tsx           Les fiches des speakers passés
   editions.tsx           Le registre des éditions (équipes, galeries, faits)
@@ -102,20 +101,18 @@ On y arrive sans ouvrir le code source ni la console : la charade est posée en 
 
 ```
 npm install
-DATABASE_URL=pglite:.pglite-dev BETTER_AUTH_SECRET=<32 caractères au moins> STORAGE_DRIVER=local npm run dev
+npm run dev
 ```
 
-En local, aucun e-mail ne part : les liens (invitation, mot de passe) s'affichent dans le terminal. Pour se créer un compte membre : `DATABASE_URL=pglite:.pglite-dev npx tsx scripts/secours.ts vous@geniusutt.fr "Votre Nom"`, puis ouvrir le lien affiché pour choisir le mot de passe.
+Pour juger le rendu réel (scripts injectés après l'hydratation), préférer `npx next build` puis `npx next start`. Le petit serveur Python d'autrefois ne sert plus : il n'y a plus de pages HTML dans `public/`.
 
-Le site public n'a pas besoin de la base : `npm run dev` suffit pour lui. Pour juger le rendu réel (scripts injectés après l'hydratation), préférer `npx next build` puis `npx next start`. Le petit serveur Python d'autrefois ne sert plus : il n'y a plus de pages HTML dans `public/`.
-
-Tests : `npm test` (unitaires et intégration sur une base PGlite en mémoire), `npm run test:e2e` (parcours Playwright de l'espace en bureau et en mobile, base neuve à chaque série) et `npm run test:public` (non-régression du site public, à lancer contre un déploiement avec `E2E_URL` : en local, la mesure d'audience de Vercel manque et fait échouer chaque page).
+Tests : `npm test` (unitaires : les fichiers servis sont à jour de leurs sources) et `npm run test:public` (non-régression du site public, à lancer contre un déploiement avec `E2E_URL` : en local, la mesure d'audience de Vercel manque et fait échouer chaque page).
 
 ## Déploiement
 
 Le site est hébergé sur Vercel (équipe `ted-x-uttroyes`, projet `tedxuttroyes`, région des fonctions `fra1`). Une fusion dans `main` part en production ; chaque branche a sa prévisualisation, protégée par l'authentification Vercel. Le domaine principal est `tedxuttroyes.fr`, `www` redirige vers lui.
 
-Le build (`npm run build`) applique d'abord les migrations de la base, puis construit Next.js. Les redirections 301, les en-têtes de sécurité et la politique de cache vivent dans `next.config.ts` ; `vercel.json` ne porte que la région et la tâche quotidienne.
+Le build (`npm run build`) construit Next.js. Les redirections 301, les en-têtes de sécurité et la politique de cache vivent dans `next.config.ts` ; `vercel.json` ne porte que la région.
 
 **Feuille et scripts sans commentaires** (depuis le 2026-11-23) : les visiteurs ne lisent plus la documentation du projet. Les sources commentées vivent dans `sources/assets/`, jamais servies ; `node scripts/epurer-assets.mjs` en tire les fichiers servis dans `public/assets/`, identiques au code près, commentaires en moins (rien n'est minifié). Un test unitaire (`tests/unit/assets.test.ts`) échoue si un fichier servi n'est plus à jour de sa source ; `node scripts/epurer-assets.mjs --verifier` fait le même contrôle.
 
@@ -127,75 +124,6 @@ Le build (`npm run build`) applique d'abord les migrations de la base, puis cons
 
 - `node scripts/comparer-public.mjs <url-avant> <url-apres>` compare ce que le navigateur voit, page par page : tête (titre, meta, données structurées), structure et texte, et la boîte de chaque élément à 375, 1280 et 1920 px. Les écarts sont écrits dans `.comparaison-public/`. C'est lui qui juge le contenu.
 - `node scripts/instantane-public.mjs capture <url> public avant.json`, puis la même chose sur la prévisualisation, puis `compare avant.json apres.json` (avec `IGNORER=x-robots-tag` pour une prévisualisation) : statuts, redirections, en-têtes, cookies et empreinte des fichiers statiques. Il ne compare plus l'empreinte des pages, que Next change à chaque construction.
-
-## Espace connecté
-
-L'espace (`/espace/`) est dédié au lien avec les speakers (recentré le 2026-10-11) : calendrier des jalons, pièces à fournir, documents à signer, échanges avec l'équipe. Depuis le 2026-10-12, il sert aussi aux échanges de documents avec les prestataires. On y entre par le bouton « Espace » de l'en-tête du site (il remplace « Postuler »). Accès sur invitation seulement : le lien de l'invitation mène à une page où la personne choisit son mot de passe, et c'est avec lui qu'elle se connecte ensuite. Mot de passe oublié, ou compte créé avant le passage aux mots de passe : un lien d'une heure, par e-mail, depuis la page de connexion.
-
-**Rôles** : trois. Le speaker voit son dossier et ce que l'équipe met à disposition de tous. Le prestataire ne voit que le dossier de sa structure, et rien des speakers. Le membre de l'équipe a tous les droits (il n'y a plus ni admin, ni pôles, ni second facteur) ; il faut toujours au moins deux membres actifs. Les membres doivent avoir une adresse du domaine `ESPACE_DOMAINE_MEMBRES` (`geniusutt.fr`), sauf dérogation cochée à l'invitation ; speakers et prestataires n'ont aucune restriction.
-
-**Le dossier speaker** : coordonnées (prénom, nom, e-mail, téléphone), titre et résumé du talk, biographie complète, photos haute qualité, Speaker Release et droit à l'image signés ; en plus, script, slides (avec attestation des droits) et justificatifs de transport. Une liste « à fournir » dit ce qui manque. Les jalons d'une édition se règlent dans la page Édition ; un jalon lié à une catégorie (ou à la fiche) passe tout seul à « déposé ».
-
-**Documents à signer** : l'équipe dépose une fois le modèle vierge de la Speaker Release et celui du droit à l'image (page Speakers, « Les modèles à signer »). Le speaker le télécharge, le signe, le redépose. Au dépôt, le SHA-256 du fichier est comparé à celui de toutes les versions du modèle : un fichier identique (le modèle renvoyé sans signature) est refusé et effacé. Les deux documents signés survivent à la suppression du speaker, dans l'archive.
-
-**Après la soirée** : le lien YouTube du talk se pose dans le dossier de chaque speaker, l'album photo une fois pour toute l'édition (page Édition). Le speaker les retrouve dans son dossier.
-
-**Supprimer un speaker** : bouton en bas de son dossier. Son compte, sa fiche et ses fichiers sont effacés ; la ligne reste, marquée supprimée, pour nommer les documents signés archivés.
-
-**Les prestataires** (page Prestataires de l'équipe) : un dossier par structure (régie, traiteur, imprimeur…), créé par l'équipe, puis une ou plusieurs personnes invitées dans ce dossier depuis sa page ; elles partagent ses documents et sa fiche (structure, prestation, contact, adresse de facturation). Dans un sens : devis, facture, contrat ou bon de commande signé, attestation d'assurance, fiche technique, autre document. Dans l'autre : contrat ou bon de commande, cahier des charges, planning, plan et accès, autre document. Versions, retours et notifications fonctionnent comme pour les speakers ; un référent peut être désigné. Une personne qui dépose prévient son référent (à défaut toute l'équipe) et ses collègues ; l'équipe qui dépose prévient toute la structure. Retirer l'accès d'une personne supprime son compte, ses dépôts restent au dossier. Supprimer le prestataire efface les comptes, la fiche et les fichiers, sauf devis, factures et contrats, archivés pour la trésorerie (page Archive). Un dossier est purgé de même douze mois après l'édition.
-
-**DA** : l'espace est une rubrique du site, pas un second site. Il charge la feuille du site, l'en-tête, le menu, le filigrane et le pied de page du site public, la structure des pages intérieures (marge technique en mono, dorsale rouge statique) ; il ne charge jamais le script de la ligne, ni la mesure d'audience. `app/(espace)/espace.css` n'ajoute que ce que la feuille publique n'a pas (champs, tableaux, calendrier), avec ses jetons et préfixé par `.espace`.
-
-**Variables d'environnement** (modèle sans valeur dans `.env.example`, valeurs dans les réglages du projet Vercel, jamais dans le dépôt) :
-
-| Variable | Où | Rôle |
-|---|---|---|
-| `DATABASE_URL`, `DATABASE_URL_UNPOOLED` | intégration Neon | base poolée pour l'exécution, directe pour les migrations |
-| `ESPACE_HOTE_BASE_PRODUCTION` | toutes | hôte de la base de production : l'anonymisation des prévisualisations ne s'y applique jamais |
-| `BETTER_AUTH_SECRET` | production, prévisualisation (deux valeurs) | signature des sessions, empreinte des jetons d'invitation et de mot de passe |
-| `ESPACE_DOMAINE_MEMBRES` | toutes | domaine des membres (`geniusutt.fr`) |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | production | Scaleway Transactional Email |
-| `MAIL_FROM`, `MAIL_REPLY_TO` | toutes | `TEDxUTTroyes <noreply@tedxuttroyes.fr>`, réponses vers `geniusutt@utt.fr` |
-| `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | production, prévisualisation (seaux distincts) | Scaleway Object Storage, région `fr-par` |
-| `S3_BUCKET_SAUVEGARDES` | production | seau des sauvegardes quotidiennes |
-| `CRON_SECRET` | production | protège la tâche quotidienne |
-| `ESPACE_ADMINS_ESSAI`, `ESPACE_MDP_ESSAI` | prévisualisation | membres fictifs des parcours rejoués (le nom de la première date du temps des admins) et leur mot de passe |
-
-Seule la production envoie de vrais e-mails. En prévisualisation et en local, le message (et donc le lien) est écrit dans les journaux du serveur.
-
-**Réglage des seaux**, une fois : `npx tsx --env-file=.env.local scripts/stockage-config.ts` (CORS, versionnage du seau des documents, effacement à 30 jours des sauvegardes).
-
-**DNS de l'expéditeur** (zone `tedxuttroyes.fr` chez IONOS) : SPF `v=spf1 include:_spf.tem.scaleway.com -all`, MX `blackhole.tem.scaleway.com`, DMARC `v=DMARC1; p=none`, et la clé DKIM donnée par la console Scaleway (`<id-projet>._domainkey`).
-
-### Procédure de secours (plus aucun membre ne peut entrer)
-
-Il faut l'URL **directe** de la base de production (console Neon, ou variable `DATABASE_URL_UNPOOLED` du projet Vercel), à mettre dans un fichier local `.env.secours` qui ne sera jamais commis :
-
-```
-DATABASE_URL_UNPOOLED=postgres://...
-BETTER_AUTH_SECRET=<la valeur de production>
-```
-
-puis :
-
-```
-ESPACE_URL=https://tedxuttroyes.fr npx tsx --env-file=.env.secours scripts/secours.ts prenom.nom@geniusutt.fr "Prénom Nom"
-```
-
-Le compte devient membre et actif (il est créé s'il n'existait pas), ses sessions sont fermées, et le script affiche un lien d'une heure pour choisir le mot de passe (aucun e-mail ne part) ; l'opération est inscrite au journal. Supprimer `.env.secours` après usage.
-
-### Sauvegardes et restauration
-
-Chaque nuit, la tâche quotidienne exporte la base (tous les comptes, speakers, prestataires, documents, versions, retours, jalons et le journal ; pas les sessions ni les codes) en JSON compressé dans le seau `S3_BUCKET_SAUVEGARDES`, sous `base/AAAA-MM-JJ.json.gz`. Les sauvegardes de plus de 30 jours sont effacées. Les fichiers eux-mêmes ne sont pas recopiés : le seau des documents est versionné, une suppression se rattrape pendant 30 jours.
-
-Restaurer :
-
-1. Créer une base **neuve** : une nouvelle branche Neon vide (ou un nouveau projet), et noter son URL directe.
-2. Dans un fichier local `.env.restauration` (jamais commis) : `DATABASE_URL_UNPOOLED` de cette base neuve, `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET_SAUVEGARDES`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, et `BETTER_AUTH_SECRET` de production (sans lui, les liens d'invitation en cours ne valent plus rien ; les mots de passe, eux, restent valables). Une sauvegarde d'avant le 2026-10-11 se restaure : ses admins redeviennent membres, ses documents de pôle et de l'espace commun sont écartés.
-3. `npx tsx --env-file=.env.restauration scripts/restaurer.ts base/AAAA-MM-JJ.json.gz` (ou un fichier `.json.gz` local). Le script applique les migrations et refuse une base qui contient déjà des comptes.
-4. Vérifier les comptes affichés, puis faire pointer la production sur cette base (intégration Neon du projet Vercel) et redéployer.
-
-La procédure est testée à chaque `npm test` : une sauvegarde est restaurée dans une base neuve et comparée table par table.
 
 ## Placeholders à compléter avant mise en ligne
 

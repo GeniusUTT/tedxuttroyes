@@ -4,9 +4,8 @@ import { Document } from './_site/Document';
 import { SCRIPTS } from './_site/liens';
 import { Tete } from './_site/Tete';
 
-// La 404 du site, pour toute adresse que ni le site public ni l'espace ne
-// connaissent. Le site a plusieurs layouts racine (pages, espace) : seul ce
-// fichier peut couvrir toutes les adresses, et il est rendu en entier côté
+// La 404 du site, pour toute adresse inconnue. Le site a plusieurs layouts
+// racine (accueil, pages) : seul ce fichier peut couvrir toutes les adresses, et il est rendu en entier côté
 // serveur, là où un not-found.tsx de groupe n'envoyait qu'une coquille vide
 // à remplir par JavaScript. Il ne passe par aucun layout, d'où le Document ;
 // Next y ajoute de lui-même la balise robots noindex.
