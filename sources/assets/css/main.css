@@ -1103,6 +1103,32 @@ body.nav-open {
   color: var(--rouge-vif);
 }
 
+/* Sur l'accueil, la phrase et la date se lisent en DM Sans, la police de
+   texte du site, et non en mono (demande de Baptiste le 2026-12-23). La
+   page cachee, qui reprend .hero-fig, garde la mono. */
+.journey .hero-fig,
+.journey .hero-meta {
+  font-family: var(--font-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Plus grandes que l'ancienne mono, sauf sous 660 px de haut, ou le
+   troisieme palier du seuil garde la main sur leur taille. */
+@media (min-height: 661px) {
+  .journey .hero-fig {
+    font-size: clamp(1rem, 1.2vw, 1.1875rem);
+    line-height: 1.5;
+    color: var(--encre);
+  }
+
+  .journey .hero-meta {
+    font-size: clamp(1rem, 1.1vw, 1.125rem);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+}
+
 .ticker {
   display: none;
 }
@@ -1286,7 +1312,7 @@ body.nav-open {
     margin-bottom: 8px;
   }
 
-  /* Les deux lignes mono du seuil descendent a 12 px, plancher de la
+  /* Les deux lignes de texte du seuil descendent a 12 px, plancher de la
      regle de section 05, et resserrent leur interlettrage : la date et
      le lieu passent alors de trois lignes a deux sur un ecran de 320 px. */
   .hero-fig,

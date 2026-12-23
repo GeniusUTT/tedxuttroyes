@@ -962,6 +962,27 @@ body.nav-open {
   color: var(--rouge-vif);
 }
 
+.journey .hero-fig,
+.journey .hero-meta {
+  font-family: var(--font-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+@media (min-height: 661px) {
+  .journey .hero-fig {
+    font-size: clamp(1rem, 1.2vw, 1.1875rem);
+    line-height: 1.5;
+    color: var(--encre);
+  }
+
+  .journey .hero-meta {
+    font-size: clamp(1rem, 1.1vw, 1.125rem);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+}
+
 .ticker {
   display: none;
 }
